@@ -49,10 +49,10 @@ export default function App() {
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 min-h-[68px] flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 shrink-0">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#0B1134] flex items-center justify-center text-white font-black text-[11px] leading-none shadow-lg shadow-[#0B1134]/15">AI<br/>ADS</div>
+                <svg className="w-9 h-9" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#C6FF2D"/><circle cx="18" cy="18" r="9" stroke="#0B1134" strokeWidth="2.5"/><circle cx="18" cy="18" r="3.5" fill="#0B1134"/><path d="M18 4v7M18 25v7M4 18h7M25 18h7" stroke="#0B1134" strokeWidth="2.5"/></svg>
                 <div>
-                  <div className="text-[12px] font-extrabold tracking-[0.08em] leading-none">LOCAL ADS MANAGER</div>
-                  <div className="text-[10px] font-medium opacity-55 leading-none mt-1.5">FIRST-MONTH LAUNCH PLAN</div>
+                  <div className="text-[17px] font-extrabold tracking-[-0.02em] leading-none">AdScope</div>
+                  <div className="text-[12px] opacity-65 leading-none mt-1.5">First-month launch plan</div>
                 </div>
               </div>
             </div>
@@ -68,12 +68,12 @@ export default function App() {
                 ['Report', 'reports'],
                 ['Handover', 'handover'],
               ].map(([label, target])=>(
-                <a key={target} href={`#${target}`} className={`px-2.5 py-2 rounded-full text-[11px] font-semibold whitespace-nowrap transition ${dark?'text-white/65 hover:text-white hover:bg-white/10':'text-slate-600 hover:text-[#0B1134] hover:bg-slate-100'}`}>{label}</a>
+                <a key={target} href={`#${target}`} className={`px-2.5 py-2 rounded-full text-[12px] font-semibold whitespace-nowrap transition ${dark?'text-white/65 hover:text-white hover:bg-white/10':'text-slate-600 hover:text-[#0B1134] hover:bg-slate-100'}`}>{label}</a>
               ))}
             </div>
 
             <div className="flex items-center gap-2">
-              <div className={`hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-semibold border ${dark?'bg-amber-400/10 text-amber-200 border-amber-300/15':'bg-amber-50 text-amber-800 border-amber-200'}`}>
+              <div className={`hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full text-[12px] font-semibold border ${dark?'bg-amber-400/10 text-amber-200 border-amber-300/15':'bg-amber-50 text-amber-800 border-amber-200'}`}>
                 <span className="w-2 h-2 rounded-full bg-amber-400"></span>
                 Draft · Not live
               </div>
@@ -101,68 +101,59 @@ export default function App() {
         <div id="overview" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mt-6">
           <div className={`rounded-[24px] overflow-hidden relative border ${dark?'bg-[#12152E] border-white/10':'bg-white border-black/5 shadow-sm'}`}>
             <div className="grid lg:grid-cols-[1.25fr_0.85fr] gap-0">
-              <div className="p-6 sm:p-8 lg:p-12">
-                <div className="flex flex-wrap gap-2 mb-4">
-                  <span className={`px-3 py-1 rounded-full text-[10px] font-bold tracking-[0.12em] border ${dark?'border-white/10 text-white/60 bg-white/5':'border-slate-200 text-slate-600 bg-slate-50'}`}>PAID SOCIAL STRATEGY</span>
-                  <span className="px-3 py-1 rounded-full bg-[#C6FF2D] text-[#0B1134] text-[10px] font-extrabold tracking-[0.12em]">LONDON FIRST</span>
-                  <span className={`px-3 py-1 rounded-full text-[10px] font-bold border ${dark?'border-white/15 text-white/70':'border-black/10 text-black/60'}`}>SOUTH EAST · PROPOSED</span>
-                  <span className={`px-3 py-1 rounded-full text-[10px] font-bold border ${dark?'border-white/15 text-white/70':'border-black/10 text-black/60'}`}>UK · CONDITIONAL</span>
-                </div>
-                <h1 className="text-[38px] sm:text-[54px] lg:text-[64px] font-[800] leading-[0.98] tracking-[-0.055em] max-w-[800px]">
-                  A smarter first month<br className="hidden sm:block"/> for <span className="text-[#687500]">local growth.</span>
+              <div className="p-6 sm:p-8 lg:p-12 flex flex-col">
+                <h1 className="text-[38px] sm:text-[54px] lg:text-[72px] font-[800] leading-[1] tracking-[-0.055em] max-w-[800px]">
+                  A smarter first month for local growth
                 </h1>
-                <p className={`mt-5 text-[15px] leading-7 max-w-[640px] ${dark?'text-white/70':'text-slate-600'}`}>
+                <p className={`mt-6 text-[17px] leading-7 max-w-[560px] ${dark?'text-white/70':'text-slate-600'}`}>
                   A practical launch blueprint for Facebook and Instagram: start focused in London, learn from qualified enquiries, and expand only when the evidence supports it.
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <a href="#campaigns" className="inline-flex items-center gap-2 bg-[#0B1134] text-white px-5 py-3 rounded-xl text-sm font-bold shadow-lg shadow-[#0B1134]/15 hover:bg-[#182153] transition">Explore the strategy <span aria-hidden="true">→</span></a>
+                  <a href="#campaigns" className="inline-flex items-center px-5 py-3 rounded-xl text-sm font-bold bg-[#C6FF2D] text-[#0B1134] hover:bg-[#b4ee17] transition">See the campaign plan</a>
                   <a href="#prerequisites" className={`inline-flex items-center px-5 py-3 rounded-xl text-sm font-bold border transition ${dark?'border-white/15 bg-white/5 hover:bg-white/10':'border-slate-200 bg-white hover:bg-slate-50'}`}>View launch checklist</a>
                 </div>
 
-                <div className="mt-9 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-[700px]">
+                <dl className={`mt-10 lg:mt-auto pt-6 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t ${dark?'border-white/15':'border-slate-200'}`}>
                   {[
                     {k:'Primary goal', v:'Qualified calls', sub:'Agree qualification first'},
                     {k:'Launch market', v:'London', sub:'Confirm service area'},
                     {k:'Campaign status', v:'Draft plan', sub:'No ads are live'},
                   ].map(c=>(
-                    <div key={c.k} className={`p-4 rounded-2xl border ${dark?'bg-white/[0.04] border-white/10':'bg-slate-50/80 border-slate-200/80'}`}>
-                      <div className="text-[10px] font-bold opacity-55 uppercase tracking-[0.12em]">{c.k}</div>
-                      <div className="text-[17px] font-extrabold mt-2">{c.v}</div>
-                      <div className="text-[11px] opacity-55 mt-1">{c.sub}</div>
+                    <div key={c.k}>
+                      <dt className="text-[13px] opacity-65">{c.k}</dt>
+                      <dd className="text-[20px] font-extrabold tracking-[-0.02em] mt-1">{c.v}</dd>
+                      <dd className="text-[13px] opacity-65 mt-1">{c.sub}</dd>
                     </div>
                   ))}
-                </div>
+                </dl>
               </div>
 
               {/* Right meta card */}
               <div className={`p-6 sm:p-8 lg:p-10 border-t lg:border-t-0 lg:border-l ${dark?'border-white/10 bg-[#0E1230]':'border-black/5 bg-[#0B1134] text-white'}`}>
-                <div className="flex items-center justify-between mb-6">
-                  <div className="text-[11px] font-extrabold tracking-[0.14em] opacity-70">EXPANSION GATES</div>
-                  <div className="text-[10px] px-2.5 py-1 rounded-full bg-[#C6FF2D] text-[#0B1134] font-extrabold tracking-wide">THE ROADMAP</div>
-                </div>
+                <h2 className="text-[20px] font-extrabold tracking-[-0.02em] mb-6">When to expand</h2>
 
                 <div className="space-y-4">
                       {[
-                        {stage:'Local — London', desc:'Confirm included boroughs and actual service area. Separate reporting, location creative, broad eligible audience initially.', pass:'Reliable tracking + qualified leads within the agreed acquisition ceiling across two complete reporting periods.'},
-                        {stage:'Regional — South East', desc:'Proposed, not confirmed. Exclude London where supported; keep London performance visible.', pass:'Sufficient qualified demand, manageable sales capacity, and acceptable acquisition cost.'},
-                        {stage:'National — UK', desc:'Remaining UK markets. Separate expansion allocation and avoid unnecessary geographic overlap.', pass:'Regional economics remain viable; sales and revenue attribution are sufficiently mature.'},
+                        {stage:'London', desc:'Confirm included boroughs and actual service area. Separate reporting, location creative, broad eligible audience initially.', pass:'Reliable tracking + qualified leads within the agreed acquisition ceiling across two complete reporting periods.'},
+                        {stage:'South East', desc:'Proposed, not confirmed. Exclude London where supported; keep London performance visible.', pass:'Sufficient qualified demand, manageable sales capacity, and acceptable acquisition cost.'},
+                        {stage:'Rest of the UK', desc:'Remaining UK markets. Separate expansion allocation and avoid unnecessary geographic overlap.', pass:'Regional economics remain viable; sales and revenue attribution are sufficiently mature.'},
                   ].map(s=>(
                         <div key={s.stage} className={`p-4 rounded-2xl border ${dark ? 'bg-white/5 border-white/10 text-white' : 'bg-white/10 border-white/15 text-white'}`}>
                       <div className="flex items-center justify-between">
                         <div className="text-[13px] font-extrabold">{s.stage}</div>
-                            <span className="text-[10px] font-bold uppercase tracking-wide text-white/50">Not activated</span>
+                            <span className="text-[12px] text-white/65">Not started</span>
                       </div>
                       <div className="text-[12px] leading-5 opacity-70 mt-1">{s.desc}</div>
-                      <div className="text-[10px] mt-3 font-bold uppercase tracking-[0.1em] text-[#C6FF2D]">Expansion gate</div>
-                      <div className="text-[11px] mt-1 leading-5 opacity-70">{s.pass}</div>
+                      <div className="text-[12px] mt-3 font-bold text-[#C6FF2D]">Move on when</div>
+                      <div className="text-[12px] mt-1 leading-5 opacity-70">{s.pass}</div>
                     </div>
                   ))}
                 </div>
 
                 <div className="mt-6 p-3 rounded-xl bg-[#C6FF2D] text-[#0B1134]">
-                  <div className="text-[11px] font-extrabold">LOCATION IS AN ESTIMATE</div>
-                  <div className="text-[11px] mt-1 leading-4 opacity-75">Validate targeting controls and lead postcodes before expanding.</div>
+                  <div className="text-[12px] font-extrabold">Location is an estimate</div>
+                  <div className="text-[12px] mt-1 leading-4 opacity-75">Validate targeting controls and lead postcodes before expanding.</div>
                 </div>
               </div>
             </div>
@@ -176,20 +167,15 @@ export default function App() {
         {/* KPI CARDS */}
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { label:'Spend / Approved Ceiling', value:'Pending', sub:'No budget approved or spend recorded', icon:'£' },
-            { label:'Qualified Leads', value:'Pending', sub:'Qualification definition to be agreed', icon:'◈' },
-            { label:'Cost / Qualified Lead', value:'Pending', sub:'Set allowable cost before launch', icon:'◎' },
-            { label:'Booked / Attended Calls', value:'Pending', sub:'Populate from CRM after launch', icon:'◐' },
+            { label:'Spend against budget', value:'Pending', sub:'No budget approved or spend recorded' },
+            { label:'Qualified leads', value:'Pending', sub:'Qualification definition to be agreed' },
+            { label:'Cost per qualified lead', value:'Pending', sub:'Set allowable cost before launch' },
+            { label:'Booked and attended calls', value:'Pending', sub:'Populate from CRM after launch' },
           ].map(card=>(
-            <div key={card.label} className={`p-5 rounded-[20px] border relative overflow-hidden group hover:scale-[1.01] transition ${dark?'bg-[#12152E] border-white/10':'bg-white border-black/5 shadow-sm'}`}>
-              <div className="flex justify-between items-start">
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-[12px] font-bold ${dark?'bg-white text-black':'bg-[#0B1134] text-white'}`}>{card.icon}</div>
-                <span className="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-50 text-amber-800">Pending</span>
-              </div>
-              <div className="text-[11px] font-bold tracking-[0.12em] opacity-60 mt-4">{card.label.toUpperCase()}</div>
+            <div key={card.label} className={`p-5 rounded-[20px] border ${dark?'bg-[#12152E] border-white/10':'bg-white border-black/5 shadow-sm'}`}>
+              <div className="text-[13px] opacity-70">{card.label}</div>
               <div className="text-[28px] font-extrabold tracking-tight mt-1">{card.value}</div>
               <div className={`text-[12px] mt-1 ${dark?'text-white/60':'text-black/50'}`}>{card.sub}</div>
-              <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#C6FF2D] to-[#0B1134] opacity-60 group-hover:opacity-100 transition"></div>
             </div>
           ))}
         </div>
@@ -199,10 +185,10 @@ export default function App() {
           <div className={`lg:col-span-2 p-6 rounded-[24px] border ${dark?'bg-[#12152E] border-white/10':'bg-white border-black/5 shadow-sm'}`}>
             <div className="flex flex-wrap justify-between gap-3">
               <div>
-                <div className="text-sm font-extrabold tracking-wide">01 <span className="opacity-40">/</span> LAUNCH PREREQUISITES</div>
+                <h2 className="text-[20px] font-extrabold tracking-[-0.02em]">Launch prerequisites</h2>
                 <div className={`text-[12px] mt-1 ${dark?'text-white/60':'text-black/50'}`}>Mark items as ready for your own reference · least-privilege access + 2FA</div>
               </div>
-              <div className={`px-3 py-1.5 rounded-full text-[11px] font-bold border ${dark?'border-white/10 bg-white/5 text-white/70':'border-amber-200 bg-amber-50 text-amber-800'}`}>{prereqChecks.length}/8 marked locally</div>
+              <div className={`px-3 py-1.5 rounded-full text-[12px] font-bold border ${dark?'border-white/10 bg-white/5 text-white/70':'border-amber-200 bg-amber-50 text-amber-800'}`}>{prereqChecks.length}/8 marked locally</div>
             </div>
 
             <div className="mt-5 grid sm:grid-cols-2 gap-3">
@@ -229,10 +215,10 @@ export default function App() {
           </div>
 
           <div className={`p-6 rounded-[24px] border ${dark?'bg-[#0B1134] text-white border-[#0B1134]':'bg-[#0B1134] text-white border-[#0B1134] shadow-sm'}`}>
-            <div className="text-[11px] font-extrabold tracking-[0.14em] opacity-70">ACTIVATION STATUS</div>
+            <div className="text-[12px] font-extrabold opacity-70">Activation status</div>
             <div className="mt-4 space-y-3 text-sm leading-6">
               <div className="p-3 rounded-xl bg-white text-[#0B1134]">
-                <div className="text-xs font-extrabold">DRAFT FOR APPROVAL</div>
+                <div className="text-xs font-extrabold">Draft for approval</div>
                 <div className="text-[13px] font-medium">No ads have been published, scheduled, or funded. Approve the offer, access, tracking, creative, and spend limits before activation.</div>
               </div>
               <div className="p-3 rounded-xl bg-white/10 border border-white/15 text-xs leading-5">
@@ -250,7 +236,7 @@ export default function App() {
         <div id="campaigns" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mt-10">
           <div className={`p-6 sm:p-8 rounded-[24px] border overflow-hidden ${dark?'bg-[#12152E] border-white/10':'bg-white border-black/5 shadow-sm'}`}>
             <div className="flex flex-wrap gap-3 justify-between items-center">
-              <div className="text-sm font-extrabold tracking-wide">02 <span className="opacity-40">/</span> CAMPAIGN STRUCTURE & GEOGRAPHY</div>
+              <h2 className="text-[20px] font-extrabold tracking-[-0.02em]">Campaign structure & geography</h2>
               <div className="text-xs px-3 py-1 rounded-full bg-[#0B1134] text-white font-bold">One objective aligned to the real lead / booking flow</div>
             </div>
 
@@ -292,17 +278,17 @@ export default function App() {
           <div className={`min-w-0 p-6 rounded-[24px] border ${dark?'bg-[#12152E] border-white/10':'bg-white border-black/5 shadow-sm'}`}>
             <div className="flex flex-wrap justify-between gap-3">
               <div>
-                <div className="text-sm font-extrabold tracking-wide">03 <span className="opacity-40">/</span> FOUR-WEEK CONTENT & AD CALENDAR</div>
+                <h2 className="text-[20px] font-extrabold tracking-[-0.02em]">Four-week content & ad calendar</h2>
                 <div className={`text-xs ${dark?'text-white/60':'text-black/50'}`}>Suggested organic cadence: three posts weekly · paid variants from the same themes</div>
               </div>
-              <div className={`px-3 py-1.5 rounded-full text-[11px] font-semibold border ${dark?'bg-white/5 border-white/10':'bg-[#F6F7FB] border-black/5'}`}>Dates assigned after kickoff</div>
+              <div className={`px-3 py-1.5 rounded-full text-[12px] font-semibold border ${dark?'bg-white/5 border-white/10':'bg-[#F6F7FB] border-black/5'}`}>Dates assigned after kickoff</div>
             </div>
 
-            <div className={`md:hidden mt-3 text-[11px] font-medium ${dark?'text-white/55':'text-slate-500'}`}>Swipe the calendar horizontally to view all days and paid actions.</div>
+            <div className={`md:hidden mt-3 text-[12px] font-medium ${dark?'text-white/55':'text-slate-500'}`}>Swipe the calendar horizontally to view all days and paid actions.</div>
             <div className="mt-5 w-full min-w-0 overflow-x-auto -mx-6 px-6">
               <table className="w-full min-w-[720px] text-sm">
                 <thead>
-                  <tr className={`text-[11px] font-extrabold tracking-wide opacity-60 border-b ${dark?'border-white/10':'border-black/5'}`}>
+                  <tr className={`text-[12px] font-extrabold tracking-wide opacity-60 border-b ${dark?'border-white/10':'border-black/5'}`}>
                     <th className="text-left py-2">Week</th><th className="text-left">Mon · Image</th><th className="text-left">Wed · Video/Reel</th><th className="text-left">Fri · Carousel</th><th className="text-left">Paid action</th>
                   </tr>
                 </thead>
@@ -322,7 +308,7 @@ export default function App() {
                         {k:`${row.w}-paid`, v:row.paid},
                       ].map(cell=>(
                         <td key={cell.k} className="py-3 pr-4">
-                          <button aria-pressed={activeCell===cell.k} onClick={()=>setActiveCell(activeCell===cell.k?null:cell.k)} className={`text-left w-full min-h-20 p-3 rounded-xl border text-xs leading-5 transition ${activeCell===cell.k ? 'bg-[#C6FF2D] border-[#C6FF2D] text-[#0B1134] font-bold shadow-sm' : dark?'bg-white/5 border-white/10 hover:bg-white/10':'bg-[#F8F9FC] border-slate-200 hover:bg-white hover:border-slate-300'}`}>{cell.v}<span className={`mt-2 block text-[10px] font-semibold ${activeCell===cell.k?'text-[#0B1134]/65':'opacity-45'}`}>{activeCell===cell.k?'Selected for review':'Select to review'}</span></button>
+                          <button aria-pressed={activeCell===cell.k} onClick={()=>setActiveCell(activeCell===cell.k?null:cell.k)} className={`text-left w-full min-h-20 p-3 rounded-xl border text-xs leading-5 transition ${activeCell===cell.k ? 'bg-[#C6FF2D] border-[#C6FF2D] text-[#0B1134] font-bold shadow-sm' : dark?'bg-white/5 border-white/10 hover:bg-white/10':'bg-[#F8F9FC] border-slate-200 hover:bg-white hover:border-slate-300'}`}>{cell.v}<span className={`mt-2 block text-[12px] font-semibold ${activeCell===cell.k?'text-[#0B1134]/65':'opacity-45'}`}>{activeCell===cell.k?'Selected for review':'Select to review'}</span></button>
                         </td>
                       ))}
                     </tr>
@@ -346,11 +332,11 @@ export default function App() {
 
           {/* Creative brief */}
           <div id="creative" className={`min-w-0 p-6 rounded-[24px] border flex flex-col ${dark?'bg-[#12152E] border-white/10':'bg-white border-black/5 shadow-sm'}`}>
-            <div className="text-sm font-extrabold tracking-wide">04 <span className="opacity-40">/</span> INITIAL CREATIVE BRIEF</div>
+            <h2 className="text-[20px] font-extrabold tracking-[-0.02em]">Initial creative brief</h2>
             <div className="text-xs opacity-60">AI-assisted + human oversight · No fabricated ROAS, testimonials, or platform endorsements</div>
 
             <div className="mt-4 p-4 rounded-2xl bg-[#0B1134] text-white">
-              <div className="text-[11px] font-bold tracking-wide opacity-60">IMAGE HEADLINE</div>
+              <div className="text-[12px] font-bold tracking-wide opacity-60">Image headline</div>
               <div className="text-lg font-extrabold leading-tight mt-1">London first.<br/>Your next customers next.</div>
               <div className="mt-3 text-xs leading-5 opacity-80">Running a London business leaves little time for constant ad testing. Get AI-assisted creative, local targeting, and clear weekly reporting for your Facebook and Instagram campaigns. Book a discovery call to discuss your goals and budget.</div>
               <div className="mt-4 flex gap-2">
@@ -362,13 +348,13 @@ export default function App() {
             <div className="mt-4 grid grid-cols-5 gap-2 text-center">
               {['Offer','Creative','Targeting','Measure','Optimise'].map((s,i)=>(
                 <div key={s} className={`p-2 rounded-xl border ${i===0?'bg-[#C6FF2D] border-[#C6FF2D] text-[#0B1134]':'bg-[#F6F7FB] border-black/5'}`}>
-                  <div className="text-[11px] font-extrabold">{i+1}</div>
-                  <div className="text-[10px] font-bold leading-tight">{s}</div>
+                  <div className="text-[12px] font-extrabold">{i+1}</div>
+                  <div className="text-[12px] font-bold leading-tight">{s}</div>
                 </div>
               ))}
             </div>
 
-            <div className="mt-4 text-[11px] leading-4 opacity-60">
+            <div className="mt-4 text-[12px] leading-4 opacity-60">
               Palette: Deep navy #0B1134 · Lime #C6FF2D · Clean type · Subtle London reference. AI imagery must not impersonate customers.
             </div>
 
@@ -384,11 +370,11 @@ export default function App() {
         {/* 05 · BUDGET & OPTIMISATION */}
         <div id="budget" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mt-10">
           <div className={`p-6 sm:p-8 rounded-[24px] border ${dark?'bg-[#12152E] border-white/10':'bg-white border-black/5 shadow-sm'}`}>
-            <div className="text-sm font-extrabold tracking-wide">05 <span className="opacity-40">/</span> BUDGET & OPTIMISATION RULES</div>
+            <h2 className="text-[20px] font-extrabold tracking-[-0.02em]">Budget & optimisation rules</h2>
             <div className={`mt-1 text-xs ${dark?'text-white/60':'text-black/50'}`}>Budget and numeric thresholds are pending approval; this prototype does not control or monitor ad spend.</div>
             <div className="mt-5 grid md:grid-cols-2 gap-4">
               <div className={`p-4 rounded-2xl border ${dark?'bg-white/5 border-white/10':'bg-[#F6F7FB] border-black/5'}`}>
-                <div className="text-xs font-extrabold">BEFORE LAUNCH</div>
+                <div className="text-xs font-extrabold">Before launch</div>
                 <ul className="mt-2 space-y-2 text-xs leading-5 opacity-80">
                   <li>Agree the total media ceiling, maximum daily exposure, and written authority for changes.</li>
                   <li>80% principal conversion test / 20% challenger is provisional, only if the agreed budget is sufficient. With a small budget, test sequentially.</li>
@@ -397,7 +383,7 @@ export default function App() {
                 </ul>
               </div>
               <div className={`p-4 rounded-2xl border ${dark?'bg-white/5 border-white/10':'bg-[#F6F7FB] border-black/5'}`}>
-                <div className="text-xs font-extrabold">OPERATING CADENCE</div>
+                <div className="text-xs font-extrabold">Operating cadence</div>
                 <ul className="mt-2 space-y-2 text-xs leading-5 opacity-80">
                   <li>Each working day: check delivery, broken links, rejected ads, tracking, pacing, and lead routing.</li>
                   <li>Twice weekly: review creative and audience tests; allow for the sales cycle and conversion reporting delay. Do not choose winners from clicks alone.</li>
@@ -420,7 +406,7 @@ export default function App() {
           <div className={`rounded-[24px] border overflow-hidden ${dark?'bg-[#12152E] border-white/10':'bg-white border-black/5 shadow-sm'}`}>
             <div className="p-6 flex flex-wrap gap-3 justify-between items-center">
               <div>
-                <div className="text-sm font-extrabold tracking-wide">06 <span className="opacity-40">/</span> WEEKLY REPORT TEMPLATE</div>
+                <h2 className="text-[20px] font-extrabold tracking-[-0.02em]">Weekly report template</h2>
                 <div className={`text-xs ${dark?'text-white/60':'text-black/50'}`}>Period: [dates] · Geography: [market] · Attribution setting: [window/source]</div>
               </div>
               <div className="flex gap-2">
@@ -434,7 +420,7 @@ export default function App() {
 
             <div className="overflow-x-auto">
               <table className="w-full min-w-[760px] text-sm">
-                <thead className={`text-[11px] font-extrabold tracking-wide border-y ${dark?'bg-white/5 border-white/10':'bg-[#F6F7FB] border-black/5'}`}>
+                <thead className={`text-[12px] font-extrabold tracking-wide border-y ${dark?'bg-white/5 border-white/10':'bg-[#F6F7FB] border-black/5'}`}>
                   <tr>
                     <th className="text-left px-4 py-3">Metric</th>
                     <th className="text-left px-4 py-3">This week</th>
@@ -466,10 +452,10 @@ export default function App() {
         {/* HANDOVER */}
         <div id="handover" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mt-10 mb-12 grid lg:grid-cols-3 gap-4">
           <div className={`lg:col-span-2 p-6 rounded-[24px] border ${dark?'bg-[#12152E] border-white/10':'bg-white border-black/5 shadow-sm'}`}>
-            <div className="text-sm font-extrabold tracking-wide">07 <span className="opacity-40">/</span> HANDOVER & ONGOING EXECUTION</div>
+            <h2 className="text-[20px] font-extrabold tracking-[-0.02em]">Handover & ongoing execution</h2>
             <div className="mt-4 grid sm:grid-cols-2 gap-4 text-sm">
               <div className={`p-4 rounded-2xl border ${dark?'bg-white/5 border-white/10':'bg-[#F6F7FB] border-black/5'}`}>
-                <div className="text-xs font-extrabold opacity-60">BEFORE ACTIVATION, SUPPLY</div>
+                <div className="text-xs font-extrabold opacity-60">Before activation, supply</div>
                 <ul className="mt-2 space-y-1.5 text-xs leading-5">
                   <li>• Website/booking URL, brand assets, and accurate business description</li>
                   <li>• Prior 30–90 days of results, if available</li>
@@ -478,11 +464,11 @@ export default function App() {
                 </ul>
               </div>
               <div className="p-4 rounded-2xl bg-[#0B1134] text-white">
-                <div className="text-xs font-bold opacity-70">THIS IS A BLUEPRINT, NOT ACTIVE SERVICE</div>
+                <div className="text-xs font-bold opacity-70">This is a blueprint, not active service</div>
                 <div className="text-xs leading-5 mt-2 opacity-80">Persistent monitoring, scheduled publishing and spend changes require an authorised operator or configured automation with appropriate access & safeguards. No unattended execution is established by this plan.</div>
               </div>
             </div>
-            <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-bold">
+            <div className="mt-4 flex flex-wrap gap-2 text-[12px] font-bold">
               <span className="px-3 py-1 rounded-full bg-black text-white">Creative status: two 4:5 PNG concepts ready for review</span>
               <span className={`px-3 py-1 rounded-full border ${dark?'border-white/10':'border-black/10'}`}>Neither approved; confirm business details and destination before launch</span>
             </div>
@@ -490,17 +476,17 @@ export default function App() {
 
           <div className={`p-6 rounded-[24px] border ${dark?'bg-[#12152E] border-white/10':'bg-white border-black/5 shadow-sm'}`}>
             <div className="flex items-center justify-between gap-2">
-              <div className="text-sm font-extrabold">READY-TO-REVIEW PNGS</div>
-              <span className={`text-[10px] font-semibold ${dark?'text-white/50':'text-slate-500'}`}>1080 x 1350</span>
+              <div className="text-sm font-extrabold">Ready-to-review PNGs</div>
+              <span className={`text-[12px] font-semibold ${dark?'text-white/50':'text-slate-500'}`}>1080 x 1350</span>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-3">
               <a href="/creative-assets/option-a-london-first.png" download="london-first-ad.png" className="group block min-w-0" aria-label="Download Option A, London first, PNG">
                 <img src="/creative-assets/option-a-london-first.png" alt="Option A ad: London first. Your next customers start with a clear plan." className="w-full aspect-[4/5] object-cover rounded-xl border border-black/10 shadow-sm transition group-hover:-translate-y-1 group-hover:shadow-md" />
-                <span className="mt-2 flex items-center justify-between text-[11px] font-bold"><span>01 · London first</span><span aria-hidden="true">↓</span></span>
+                <span className="mt-2 flex items-center justify-between text-[12px] font-bold"><span>01 · London first</span><span aria-hidden="true">↓</span></span>
               </a>
               <a href="/creative-assets/option-b-clearer-decisions.png" download="clearer-decisions-ad.png" className="group block min-w-0" aria-label="Download Option B, Clearer decisions, PNG">
                 <img src="/creative-assets/option-b-clearer-decisions.png" alt="Option B ad: Local ads. Clearer decisions." className="w-full aspect-[4/5] object-cover rounded-xl border border-black/10 shadow-sm transition group-hover:-translate-y-1 group-hover:shadow-md" />
-                <span className="mt-2 flex items-center justify-between text-[11px] font-bold"><span>02 · Clearer decisions</span><span aria-hidden="true">↓</span></span>
+                <span className="mt-2 flex items-center justify-between text-[12px] font-bold"><span>02 · Clearer decisions</span><span aria-hidden="true">↓</span></span>
               </a>
             </div>
             <div className={`mt-4 p-3 rounded-xl text-xs leading-5 border ${dark?'border-white/10 bg-white/5 text-white/70':'border-amber-200 bg-amber-50 text-amber-900'}`}>Draft concepts, not approved ads. Confirm business identity, claims, booking destination, and CTA before publishing.</div>
