@@ -3,12 +3,13 @@
 **A planning dashboard for the first month of a local paid-social launch.** AdScope puts the launch checklist, market roadmap, content calendar, creative brief, budget rules and weekly report template on one page.
 
 [![CI](https://github.com/zainkhan20078-spec/adscope-campaign-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/zainkhan20078-spec/adscope-campaign-dashboard/actions/workflows/ci.yml)
-![React 19](https://img.shields.io/badge/React-19-149eca)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6)
-![Vite 7](https://img.shields.io/badge/Vite-7-646cff)
-![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8)
 
-![AdScope demo: checklist, calendar, report search and dark mode](docs/media/demo.gif)
+Built with React 19, TypeScript, Vite and Tailwind CSS.
+
+<p align="center">
+  <a href="docs/media/demo.mp4"><img src="docs/media/demo.gif" width="900" alt="Captioned walkthrough of AdScope: ticking off launch prerequisites, planning four weeks of posts, searching the weekly report and switching to dark mode"></a>
+</p>
+<p align="center"><sub>24-second walkthrough. <a href="docs/media/demo.mp4">Watch it in full quality (MP4)</a>.</sub></p>
 
 > AdScope is a planning prototype. It does not connect to Meta, spend money or report live results, and metrics stay marked as pending until real data exists.
 
