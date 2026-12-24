@@ -1,7 +1,7 @@
 {
-  "name": "react-vite-tailwind",
+  "name": "adscope-campaign-dashboard",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -22,7 +22,9 @@
     "@vitejs/plugin-react": "5.1.1",
     "tailwindcss": "4.1.17",
     "typescript": "5.9.3",
-    "vite": "7.3.2",
+    "vite": "7.3.8",
     "vite-plugin-singlefile": "2.3.0"
-  }
+  },
+  "description": "React dashboard for planning a local paid-social launch",
+  "license": "SEE LICENSE IN LICENSE"
 }
