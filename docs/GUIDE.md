@@ -1,35 +1,32 @@
-# AdScope user guide
+# Catchment user guide
 
-This guide is for a small-business owner or marketer who wants to run AdScope on their own computer and use its plan. You do not need to have used a terminal before. A [later part](#make-it-your-own) is for people who want to change the plan.
+This guide is for a small-business owner or marketer who wants to run Catchment on their own computer and plan a first month of ads. You do not need to have used a terminal before. A [later part](#adapt-the-content) is for people who want to change the built-in wording.
 
-## What AdScope is for
+## What Catchment is for
 
-AdScope is a one-page plan for the first month of Facebook and Instagram ads for a local business, starting in London. It sets out what to check before launch, where to advertise first, what to post, how to judge results and what to report each week.
+Catchment helps you plan and keep track of the first 28 days of local Facebook and Instagram ads. You agree limits, prepare, plan posts, record what happened each week, and then decide whether to widen the area your ads reach.
 
-It is a planning prototype. It does not:
-
-- connect to Meta, a CRM or any tracking service
-- create, schedule or publish posts or ads
-- spend money or control a budget
-- save anything you do on the page
-- show live results
-
-Values that do not exist yet read **Pending**. You run the ads yourself in Meta's own tools.
+It does **not** connect to Meta or anything else. It does not publish, schedule or pay for ads, and it cannot see your results. You run the ads in Meta's own tools and type the figures into Catchment. There is no account, and what you enter stays in your browser.
 
 ## Contents
 
 - [Get it running](#get-it-running)
-- [A quick tour](#a-quick-tour)
-- [Overview and map](#overview-and-map)
+- [Choose a country](#choose-a-country)
+- [Find your way around](#find-your-way-around)
+- [Overview](#overview)
 - [Setup](#setup)
-- [Strategy](#strategy)
+- [Start cities](#start-cities)
+- [Areas](#areas)
+- [Budget](#budget)
 - [Calendar](#calendar)
 - [Creative](#creative)
-- [Budget](#budget)
-- [Report](#report)
-- [Handover](#handover)
-- [A first-month routine](#a-first-month-routine)
-- [Make it your own](#make-it-your-own)
+- [Numbers in each country](#numbers-in-each-country)
+- [Record a week](#record-a-week)
+- [Reports](#reports)
+- [Read the widening conditions](#read-the-widening-conditions)
+- [Keep a backup](#keep-a-backup)
+- [Two countries at once](#two-countries-at-once)
+- [Adapt the content](#adapt-the-content)
 - [Keyboard use and accessibility](#keyboard-use-and-accessibility)
 - [Troubleshooting](#troubleshooting)
 - [Glossary](#glossary)
@@ -40,7 +37,7 @@ You do this once on each computer. After that you only need step 4.
 
 ### 1. Install Node.js
 
-Node.js is the free program that builds and runs the page. AdScope needs version **22.18 or newer**.
+Node.js is the free program that builds and runs the page. Catchment needs version **22.18 or newer**.
 
 1. Go to [nodejs.org](https://nodejs.org) and download the installer marked LTS (long-term support).
 2. Run it and keep the suggested settings.
@@ -53,13 +50,13 @@ If the terminal was already open while you installed, close it and open it again
 
 Use either way.
 
-**Download a ZIP (nothing else to install).** Open the [project page on GitHub](https://github.com/zainkhan20078-spec/adscope-campaign-dashboard), choose **Code**, then **Download ZIP**. Unzip the file and remember where the folder is. It is usually called `adscope-campaign-dashboard-main`.
+**Download a ZIP (nothing else to install).** Open the [project page on GitHub](https://github.com/zainkhan20078-spec/catchment), choose **Code**, then **Download ZIP**. Unzip the file and remember where the folder is. It is usually called `catchment-main`.
 
 **Or use git**, if you have it:
 
 ```bash
-git clone https://github.com/zainkhan20078-spec/adscope-campaign-dashboard.git
-cd adscope-campaign-dashboard
+git clone https://github.com/zainkhan20078-spec/catchment.git
+cd catchment
 ```
 
 ### 3. Open a terminal in the folder
@@ -94,257 +91,263 @@ Open that address in your browser. It points to your own computer, so nobody els
 
 ### Make a copy that opens as a file
 
-To open AdScope without a terminal, build it:
+To open Catchment without a terminal, build it:
 
 ```bash
 npm run build
 ```
 
-This creates a `dist` folder. Double-click `dist/index.html` to open it.
+This creates a `dist` folder. Double-click `dist/index.html` to open it. Keep `index.html` and the `creative-assets` folder together: everything is inside `index.html` except the full-size sample ads that **Open at full size** shows. To move or send the copy, take the whole `dist` folder.
 
-Keep `index.html` and the `creative-assets` folder together. The page's code, styles and font are inside `index.html`, but the two ad pictures are separate files. To move or send the copy, take the whole `dist` folder.
+The copy opened as a file and the one opened at `localhost` keep separate saved plans. Use [export and import](#keep-a-backup) to move a plan between them.
 
-In a copy opened this way, **Download PNG** opens the picture in the browser instead of saving it. Right-click the picture and choose **Save image as**, then use the Back button to return. **Download CSV template** works as usual.
+## Choose a country
 
-## A quick tour
+The first time you open Catchment, the Overview asks **Where will you advertise?**
 
-![The top of AdScope with five numbered markers: the section list, the theme button, two shortcut buttons, the stage selector and the UK map](media/guide/tour.png)
+![The start screen with numbered markers on the country choice, Start your plan, Explore with example data, the Country list and the Plan menu](media/guide/start.png)
 
-1. **The section list.** Eight stops, from **Overview** to **Handover**. Click one to jump to it. The lime marker follows you as you scroll.
-2. **The theme button**, under **Draft, not live**. It switches between light and dark.
-3. **Shortcuts.** **See the campaign plan** jumps to Strategy and **View launch checklist** jumps to Setup.
-4. **When to expand.** Choose **London**, **South East** or **Rest of the UK**.
-5. **The map.** It lights the stage you chose.
+1. Choose **United Kingdom**, **Spain**, **United States** or **Canada**. Each has its own plan, in its own currency.
+2. **Start your plan** takes you to Setup.
+3. **Explore with example data** fills the plan with a fictional business three weeks in. A band at the top says **Example data**, with **Clear example data** beside it. Try this first if you want to look around.
+4. **Country**, in the side bar, switches plans at any time. Nothing is lost by switching.
+5. The **Plan** menu exports, imports, loads the example and resets.
 
-On a narrower window or a phone, the list moves behind a menu button at the top.
+## Find your way around
 
-<img src="media/guide/phone-menu.png" width="390" alt="The open menu on a phone, with markers on the theme button and the section list">
+There are seven screens: **Overview**, **Setup**, **Areas**, **Budget**, **Calendar**, **Creative** and **Reports**. On a wide window they are listed in the side bar. Below it, **Saved in this browser** confirms that your entries are kept, and the button beside **Plan** switches between light and dark.
 
-1. The theme button, next to the button that closes the menu.
-2. The full section names. Choosing one closes the menu and jumps there.
+![The Plan menu with markers on Export plan, Import plan, Load example data and Reset plan](media/guide/plan-menu.png)
 
-## Overview and map
+1. **Export plan** saves a copy to a file.
+2. **Import plan** opens a saved copy.
+3. **Load example data** replaces the current country's plan with the example, after asking.
+4. **Reset plan** clears the current country's plan, after asking.
 
-**What it is for:** seeing the shape of the plan and the condition for moving on from each area.
+After loading, importing or resetting, a message with **Undo** appears above **Saved in this browser**, or near the top on a narrow window. It takes its own space, so it covers nothing, and stays until you use it, dismiss it or make another change.
 
-![The overview with South East chosen, with markers on the stage selector, the condition for moving on and the map](media/guide/map-stages.png)
+On a phone or narrow window, everything is behind the menu button at the top right.
 
-1. Under **When to expand**, choose a stage.
-2. Read the description, then **Move on when**. This is the condition for leaving that stage.
-3. Check the map to see which area the stage covers. The outlines are approximate and are not a targeting boundary.
+<img src="media/guide/phone-menu.png" width="390" alt="The open phone menu with markers on the Country list, the screens and the plan commands">
 
-All three stages read **Not started**. Choosing one does not change that.
+1. The country.
+2. The seven screens.
+3. Export, import, example, reset and the theme.
 
-Below the dark panel:
+Entries save as you make them. The exception is a week you are recording, which is saved when you press **Save week**.
 
-- **Primary goal**, **Launch market** and **Campaign status** give the starting position.
-- **Working assumption** says what the plan assumes about the business. Check every point against your own.
-- **Location is an estimate** reminds you to validate targeting controls and lead postcodes before expanding.
-- Four measures, from **Spend against budget** to **Booked and attended calls**, all read **Pending**.
+## Overview
 
-**What to do next:** write down where your service area differs from the plan, and what counts as a qualified call for you.
+**What it is for:** seeing where the month stands and what to do next.
+
+![The overview with markers on the key figures, Next actions, the current area and the saved status](media/guide/overview.png)
+
+1. **Key figures:** spend, qualified leads, cost per qualified lead and return on ad spend, for the 28 days from your launch date. A dash means there is not enough recorded to work a figure out.
+2. **Next actions:** what needs attention, each with a link to the screen where you deal with it. Below it, a chart shows spend against your ceiling.
+3. **Current area:** the map and the conditions for widening.
+4. **Saved in this browser.** If it reads **Not saved. Export to keep it.**, see [troubleshooting](#troubleshooting).
 
 ## Setup
 
-**What it is for:** eight things to settle before any money is spent. The section on the page is headed **Launch prerequisites**.
+**What it is for:** who the ads are for, and what must be in place before launch.
 
-![The launch checklist with two items marked, with markers on the count, a checkbox and the activation status](media/guide/checklist.png)
+1. Fill in **Business name**, **Service area**, **Offer** and **What counts as a qualified lead**. Agree that last one before launch: every cost figure depends on it.
+2. Choose a **Launch date**. Any day moves to the Monday of its week. If you change it after recording weeks or publishing posts, Catchment first shows what will move and asks you to confirm. You can also set it on the Calendar.
+3. In the United States or Canada, choose your [start cities](#start-cities).
+4. Work through the **Launch checklist**.
 
-1. The count of items you have marked.
-2. Click an item, or its box, to mark it. Click again to clear it.
-3. **Activation status** reads **Draft for approval** however many boxes you mark.
+![The launch checklist with markers on the count, a checkbox, the Owner column and the Due date column](media/guide/checklist.png)
 
-To use it, read each item's description, do the work outside AdScope, then mark it.
+1. How many of the eight items are done. **Show** can list only the outstanding ones.
+2. Mark an item done when the work is finished. This is your own record, not an approval from Meta or anyone else.
+3. Give each item an **Owner**.
+4. Give it a **Due date**. An item past its date and not marked done reads **Overdue**. Date boxes are written the way your computer writes dates.
 
-Marks are a memory aid only. They are not approvals, and they disappear when you reload or close the page. Keep your real record, with who approved what and when, somewhere else.
+Further down, **Check before you advertise here** gives notes on the rules for the chosen country, with links to official sources and the date each was checked. They are a starting point, not legal advice. **What to supply** lists what to gather before launch.
 
-**What to do next:** give each unmarked item an owner and a date.
+## Start cities
 
-## Strategy
+The United States and Canada plan by city. In the other two countries the start area is London or Madrid.
 
-**What it is for:** how the campaign is organised, under the heading **Campaign structure and geography**.
+- **United States:** New York, Los Angeles, Chicago, Houston, Phoenix, Philadelphia, San Antonio, San Diego, Dallas, Miami, Atlanta and Seattle.
+- **Canada:** Toronto, Montréal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg, Québec City, Hamilton and Halifax.
 
-1. Read the three stops in order: **London** (Local), **South East** (Regional) and **Rest of the UK** (National).
-2. Read the **Gate** before South East and before Rest of the UK. Each is the short form of what must be true before you open that area.
-3. Read the objective: one objective aligned to the real lead or booking flow.
-4. Read the three notes: **No customer-list upload**, **Automation selectively** and **Audience and retargeting**.
+A new plan starts with every city chosen.
 
-**What to do next:** name your one objective and agree who decides that a gate has been met.
+![The start cities with markers on Select all, Clear, the count and a city checkbox](media/guide/start-cities.png)
 
-## Calendar
+1. **Select all** chooses every city.
+2. **Clear** removes them all. You need at least one, so your saved choice stays until you choose another.
+3. How many are chosen.
+4. Select a city to add or remove it.
 
-**What it is for:** four weeks of ideas, headed **Four-week content and ad calendar**. Each week has a theme (**Introduce**, **Educate**, **Build trust**, **Invite action**), three organic posts (**Mon** image, **Wed** video or reel, **Fri** carousel) and one **Paid action**.
+Ads start in every chosen city at once, and their results are recorded together as **one group**, not city by city. A small budget spread over many cities may teach you little about any one of them; the Budget screen shows the average for each.
 
-![The calendar with one paid action selected, with markers on the chosen cell, its detail and the planning note](media/guide/calendar-review.png)
+Once you have recorded weeks, a change waits until you press **Apply city change** and confirm it. A choice you have not applied yet is kept while you visit other screens, until you close the page; **Keep saved cities** drops it. No record is deleted, but weeks from before the week of the change no longer count towards widening, because they covered different places.
 
-1. Select any entry. It turns lime with a tick.
-2. Read it in full at the top, marked **Selected for review**. On a phone this appears at the bottom of the screen.
-3. Check the **Planning note**: confirm the claim, destination, owner, approval and publishing date before the idea goes live.
+## Areas
 
-Select the same entry again to clear it. There are no dates on the page. **Dates assigned after kickoff** means you set them.
+**What it is for:** seeing how far your ads are planned to reach, and deciding whether to reach further.
 
-Under the calendar, **Workflow** lists eight steps from **AI draft** to **Measure**, followed by the rules for honest content and the formats to prepare. Organic posts and reels are scheduled in Meta Business Suite. Paid campaigns are built in Meta Ads Manager.
+There are three areas, in order: your start area, the region around it (or your cities' home states or provinces), then the rest of the country.
 
-**What to do next:** put dates and owners against week 1 in your own calendar, and take each item through the workflow.
+![The Areas screen with markers on the current position, the widen button, Show on map, the map and the list of areas](media/guide/areas.png)
 
-## Creative
+1. Where your ads are planned for, whether you may widen, and what is still missing.
+2. **Widen to...** appears only when every condition is met. It asks you to confirm.
+3. **Show on map** previews another area without changing your plan.
+4. The dot map. Rings show the start cities when the first area is shown. Alaska, Hawaii and the Canary Islands sit in frames.
+5. **The three areas**, each with its conditions and the box you select to confirm one of them.
 
-**What it is for:** the **Initial creative brief**, to hand to whoever writes or designs the ads.
-
-1. The **Draft for approval** preview shows the image headline, body text and call to action together.
-2. **Video outline** breaks a short video into four timed scenes.
-3. The numbered list from **Offer** to **Optimise** is the order of work, beside the colour and imagery note.
-4. **Carousel** gives five frames. If they do not all fit, scroll sideways.
-
-The wording is a starting draft. Replace any claim you cannot support, and do not show illustrative screens as real client results.
-
-**What to do next:** agree the headline and body text, then brief the video and carousel.
+Widening changes your plan only. Agree any higher spend first, then change the targeting in Meta Ads Manager. If results weaken, **Return to...** goes back to the previous area. Location targeting is an estimate, so check where your leads actually are.
 
 ## Budget
 
-**What it is for:** the **Budget and optimisation rules**. The plan holds no budget figure; you agree it.
+**What it is for:** agreeing the limits before money is spent. Catchment does not control spend, so set the same limits in Meta Ads Manager.
 
-1. **Before launch:** agree the limits and who may change them. The **80% / 20%** split between the main test and a challenger is provisional and applies only if the budget is large enough. With a small budget, test one thing after another.
-2. **Operating cadence:** what to check each working day and twice weekly, when to pause, and which changes need approval.
-3. The three formulas:
-   - **Qualified-lead cost:** spend ÷ qualified leads
-   - **Customer acquisition cost:** spend ÷ attributed new customers
-   - **Revenue ROAS:** attributed revenue ÷ ad spend. This is not profit.
-4. **Diagnostic only:** after allowing for reporting lag, if you have spent twice the agreed target cost per qualified lead with no qualified lead, investigate. It is not statistical proof of failure.
+![The Budget screen for Spain with markers on the spend ceiling, the note saying how it was read and the results](media/guide/budget-spain.png)
 
-**What to do next:** write down your media ceiling, daily cap and acceptable acquisition costs, and get them approved in writing.
+1. Type each limit and press Enter or click elsewhere: **Total spend ceiling** (for all 28 days), **Daily cap**, **Target cost per qualified lead**, **Maximum acquisition cost** and **Main test share**.
+2. When a number holds a separator, Catchment says how it read it.
+3. **What these limits mean** is arithmetic on your inputs, not a forecast. It shows the average per day, whether the daily cap could pass the ceiling, the split between main test and challenger, and the spend that should make you investigate.
 
-## Report
+Further down are **Spend so far** (from your weekly records), rules for spending, what to check while ads run, and the formulas.
 
-**What it is for:** the **Weekly report template**, a blank table of eight measures.
+## Calendar
 
-![The report table filtered by the word qualified, with markers on the search box, the download button, the report details and the count](media/guide/report-search.png)
+**What it is for:** four weeks of three organic posts (Monday image, Wednesday video or Reel, Friday carousel) and one paid action each.
 
-1. **Find a metric** filters the rows. It searches the metric names and interpretations. **Clear search** appears if nothing matches.
-2. **Download CSV template** saves `weekly-report-template.csv`, which opens in a spreadsheet. It always contains all eight rows, whatever you searched for.
-3. **Period**, **Geography** and **Attribution setting** are placeholders. Add them to your spreadsheet, as they are not in the CSV.
-4. The count of rows shown.
+![The calendar with markers on the launch date, the status filter, a week heading and a post](media/guide/calendar.png)
 
-Each week:
+1. **Launch date** puts real dates on the plan. Without it the calendar runs as weeks 1 to 4.
+2. **Show by status** filters the posts.
+3. Each week has a theme: Introduce, Educate, Build trust and Invite action.
+4. Select a post to open it.
 
-1. Save a new copy of the CSV and note the period, market and attribution setting.
-2. Replace **Pending** with figures from Meta Ads Manager and your own lead records. Leave **Pending** where you have no real figure.
-3. Write the **Summary**: three observations, two next actions, one decision needing approval.
-4. Check Meta's attributed figures against your CRM or lead register. Keep platform-attributed revenue separate from verified revenue. Neither proves the ads caused the sales.
+![A post open for editing with markers on its text, owner, status and the checks before it goes live](media/guide/post.png)
 
-## Handover
+1. Replace the suggested text with your own. **Use the suggestion** brings the original back.
+2. Name an owner.
+3. Set the status: **Idea**, **Drafted**, **Approved**, **Scheduled** or **Published**.
+4. From Approved onwards, check the claim, destination, owner, approval and date. The status is your own note and records nobody's approval.
 
-**What it is for:** the draft ads and the list of things needed before anything goes live. The section is headed **Handover and ongoing execution**.
+A post past its date and not marked Published counts as late, even if scheduled. In Canada you can choose **English (Canada)** or **French (Canada)** under **Sample language**, here and on the Creative screen. Your own post text and ad copy are kept separately for each, so writing in one does not change the other. Spanish and French suggestions show their meaning in English; your own wording does not.
 
-1. Under **Ready-to-review PNGs**, look at **London first** and **Clearer decisions**. Each is 1080 x 1350 pixels.
-2. Choose **Download PNG** to save one.
-3. Read **Before activation, supply** and gather the four items.
-4. Read **This is a blueprint, not active service**.
+## Creative
 
-Neither ad is approved. Confirm the business identity, claims, booking destination and call to action before publishing. The pictures carry AdScope's name and example wording, so most businesses will want to [replace them](#replace-the-ad-concepts).
+**What it is for:** draft material to hand to whoever writes or designs the ads.
 
-**What to do next:** send the drafts and the supply list to whoever approves your ads.
+![The Creative screen with markers on the sample artwork and its download button](media/guide/creative.png)
 
-## A first-month routine
+1. Two sample ads for the country and sample language, 1080 × 1350 pixels. English and French Canada each have their own pair.
+2. **Download sample PNG** saves one. They carry the Catchment name: use them as a layout reference and do not publish them as they are for another business.
 
-This gathers the plan's own instructions into one checklist.
+Below are **Ad copy** (headline, body, tagline and call to action, which you can edit, copy and restore, with a separate version for each sample language), a video outline, five carousel frames, the palette and content rules. All of it is draft. Replace any claim you cannot support.
 
-**Before launch**
+## Numbers in each country
 
-- Settle the eight [launch prerequisites](#setup).
-- Agree the total media ceiling, maximum daily exposure and written authority for changes.
-- Set pause and scale thresholds only after agreeing acceptable acquisition costs.
-- Do not put budget into retargeting until audience size and consent support it.
-- Supply the booking URL, brand assets, business description, prior results if you have them, the approved budget, reporting day, approval turnaround, lead-response owner and escalation rules.
-- Assign dates to the calendar, and approve copy, visuals, destination URLs, targeting and spending limits.
+Type numbers the way the chosen country writes them.
 
-**Each working day**
+| Country | Thousands | Decimals | Example amount |
+| --- | --- | --- | --- |
+| United Kingdom | comma | dot | £1,200.50 |
+| United States | comma | dot | US$1,200.50 |
+| Canada | comma or space | dot (a comma with one or two digits after it is also read as a decimal) | CA$1,200.50 |
+| Spain | dot or space | comma | 1.200,50 € |
 
-- Check delivery, broken links, rejected ads, tracking, pacing and lead routing.
-- Pause for broken tracking or checkout, misleading creative, unsafe comments, or spend outside approved limits.
+You may leave out the currency symbol and the thousands separator. Money takes up to two decimal places; counts such as leads must be whole numbers.
 
-**Twice weekly**
+**Spain needs care if you are used to British or American figures.** `1.200` means one thousand two hundred, and `12,50` means twelve and a half. Typing `12.50` or `1,200` is refused with a suggestion of what to type, and what you had saved stays as it was.
 
-- Review creative and audience tests, allowing for the sales cycle and delays in conversion reporting. Do not choose winners from clicks alone.
+## Record a week
 
-**Weekly**
+Do this once your ads have run. You need your figures from Meta Ads Manager and from your own list of leads.
 
-- Publish the three organic posts and carry out that week's paid action.
-- Fill in the [report](#report) and write the summary.
-- Document any changes you made.
+1. Open **Reports** and press **Add week**.
+2. Fill in the form.
+3. Press **Save week**.
 
-**Before expanding**
+![The Add a week form with markers on the week, area, spend, reach, qualified leads and Save week](media/guide/week.png)
 
-- Check the stage's [Move on when](#overview-and-map) condition. To leave London: reliable tracking and qualified leads within the agreed acquisition ceiling across two complete reporting periods.
-- Validate targeting controls and lead postcodes.
-- Get approval for any increase in total spend or a new geographic stage.
-- If performance weakens, return to the last viable allocation and inspect creative, offer, tracking and follow-up.
+1. **Week starting** proposes the first week without a record. Any day moves to its Monday.
+2. **Area:** each area has one record a week.
+3. **Spend** and the other figures, grouped as Delivery, Site and leads, Calls and Sales.
+4. A box left **Blank** means you did not record it.
+5. **0** means the figure really was zero.
+6. **Save week**.
 
-## Make it your own
+**Blank and zero are different.** Blank leaves the week out of any sum that needs that figure. Zero counts: a week with spend and 0 qualified leads has missed the target and feeds the spend check.
 
-The page's wording lives in plain text files in `src/content/`. Open them with any code editor or plain text editor. Do not use a word processor.
+Add your notes (three observations, two next actions and one decision needing approval is a good aim). Select **This week is complete** when the figures are final; it needs spend and qualified leads, and only complete weeks count towards widening. Warnings such as "Reach is above impressions" ask you to check, but do not stop you saving. Leave revenue blank until you know it.
+
+To correct a week, select its date in the table. The bin button deletes it, and you can undo straight afterwards.
+
+## Reports
+
+![The Reports screen with markers on Add week, Export CSV, the spend check, the weeks table and the view switch](media/guide/reports.png)
+
+1. **Add week**.
+2. **Export CSV** saves every recorded week to a spreadsheet file. For Spain it puts semicolons between columns and writes decimals with a comma, so `1200,5`, with no thousands separator. The other countries use commas between columns and a dot for decimals.
+3. **Spend check:** how much has been spent since the last qualified lead, against a line at twice your target. It is a prompt to look, not proof of failure.
+4. **Weeks**, with totals. Weeks outside the 28 days are marked and left out of the headline figures.
+5. Switch between **Results** and **Delivery and site**.
+
+Further down, **Week by week** charts cost per qualified lead and spend (each can be shown as a table), and **Funnel and notes** reports on one week or all of them. **Print report** prints that selection; choose "Save as PDF" in the print window for a file.
+
+Check Meta's attributed figures against your own lead records. Neither proves the ads caused a sale.
+
+## Read the widening conditions
+
+Each condition reads **Met**, **Not met** or **Needs data**.
+
+| Area you are in | To widen (or stay viable) |
+| --- | --- |
+| Start area | Tracking confirmed, and two weeks within target |
+| Region | Two weeks within target, and sales capacity for more leads confirmed |
+| Whole country | Economics confirmed, at least one week with sales and revenue, and acquisition cost within your maximum where it can be worked out |
+
+**Two weeks within target** means the two latest complete weeks for that area are back to back, and each cost no more than your target per qualified lead. Exactly on target passes. A week with no qualified leads fails.
+
+Two more things block widening from your current area: recorded spend over the ceiling, and a spend check that is not clear.
+
+Weeks before launch never count. After you widen or return to an earlier area, or change start cities once weeks are recorded, only weeks from that week onwards count for your current and later areas. The condition says which date it is counting from.
+
+Meeting every condition moves nothing. You decide.
+
+## Keep a backup
+
+Your plan lives in one browser on one computer. Clearing browsing data deletes it, and private windows forget it.
+
+**To back up:** choose the country, then **Plan**, **Export plan**. A file named like `catchment-plan-uk-2027-03-03.json` is saved, usually in Downloads. Keep a copy somewhere safe, for example each time you record a week. Each country is a separate file.
+
+**To restore or move:** **Plan**, **Import plan**, and choose the file. Catchment shows what it holds and what it will replace, then asks. A file for another country switches to that country first. A file that is damaged or not a Catchment plan is refused and your plan is left alone.
+
+The CSV from Reports is for spreadsheets. It cannot be imported.
+
+## Two countries at once
+
+Each country keeps its own plan, so you can run a British and a Spanish month side by side. Switch with the **Country** list. Limits, dates, checklist, posts and records never carry over, and **Reset plan** clears only the country on screen. If you move away from a week you have typed but not saved, for instance with the browser's Back button, it is kept until you close the page.
+
+You can also open two tabs. Changes saved in one reach the other, and if both edited the same week, Catchment asks which to keep.
+
+## Adapt the content
+
+Most suggested wording can simply be overwritten on screen: business details, post text and ad copy. To change what Catchment suggests to everyone who uses your copy, edit the files in `src/content/` with a code editor or plain text editor, not a word processor.
 
 | File | What it changes |
 | --- | --- |
-| `plan.ts` | Overview heading and buttons, the facts, working assumption, four measures and footer |
-| `stages.ts` | The three stages, their conditions, map descriptions and campaign notes |
-| `navigation.ts` | Section names, the product name and **Draft, not live** |
-| `checklist.ts` | The launch checklist and activation status |
-| `calendar.ts` | Weeks, posts, planning note, workflow and publishing note |
-| `creative.ts` | Ad preview text, video outline, process steps, colour note and carousel |
-| `budget.ts` | Budget rules, cadence, diagnostic and formulas |
-| `report.ts` | Report rows, columns, summary and CSV file name |
-| `handover.ts` | The ad list, supply list and blueprint notice |
-| `ukMap.ts` | Map dots. Generated by `npm run map`, so do not edit it by hand |
+| `markets/uk.ts`, `es.ts`, `us.ts`, `ca.ts` | Area names, sample ads, post suggestions, the example business and legal notes |
+| `setup.ts` | Setup wording, the checklist and what to supply |
+| `calendar.ts` | Week themes, workflow, formats and publishing note |
+| `creative.ts` | Creative wording, video timings, palette and content rules |
+| `budget.ts` | Budget wording and rules |
+| `reports.ts`, `overview.ts`, `areas.ts` | Wording on those screens |
 
-The browser tab title and page description are in `index.html`.
+The files ending `Map.ts` are generated, so do not edit them by hand. The browser tab title is in `index.html`.
 
-Three things to keep as they are:
+For example, to change a post suggestion for the United Kingdom, open `src/content/markets/uk.ts`, find the line beginning `'w1-mon':` and change the text between the quotation marks. Save the file and the page updates while `npm run dev` is running. Keep the quotation marks and commas. Use the curly apostrophe (’) inside text, or it will end early.
 
-- The checklist layout is built for eight items. Reword them, but keep eight.
-- Every calendar week needs all four entries: `mon`, `wed`, `fri` and `paid`.
-- Report metric names and checklist `id` values must each be different from one another.
-
-### An example edit
-
-To change the primary goal shown under the dark panel, open `src/content/plan.ts` and find:
-
-```ts
-{ term: 'Primary goal', value: 'Qualified calls', note: 'Agree qualification first' },
-```
-
-Change the text between the quotation marks:
-
-```ts
-{ term: 'Primary goal', value: 'Booked consultations', note: 'Agree qualification first' },
-```
-
-Save the file. If `npm run dev` is running, the page updates by itself. Keep the quotation marks and commas. If your text contains an apostrophe, use the curly one (’) or it will end the text early.
-
-### Replace the ad concepts
-
-The two pictures are drawn from web pages in `creatives/`. Their wording is in `option-a-london-first.html` and `option-b-clearer-decisions.html`, and their colours and layout are in `ads.css`. Option A also has its own copy of the map dots.
-
-1. Edit the wording in one of those HTML files. Longer text may not fit, so check the result.
-2. Install the export tool, then redraw both pictures:
-
-   ```bash
-   npm install --no-save playwright
-   npm run creatives
-   ```
-
-   This uses Edge or Chrome. If you have neither, run `npx playwright install chromium` first.
-
-3. Open the new files in `public/creative-assets/`.
-4. In `src/content/handover.ts`, update each ad's `label`, `alt`, `downloadLabel` and download `filename` to match.
-
-If you rename the HTML files, also change the `names` list in `scripts/export-ads.mjs` and the `asset(...)` names in `handover.ts`.
-
-The **Creative** section's preview is separate: change it in `creative.ts`.
-
-### Check your changes
-
-Stop the page with Ctrl+C, then run:
+Then stop the page with Ctrl+C and check your changes:
 
 ```bash
 npm run typecheck
@@ -352,23 +355,20 @@ npm test
 npm run build
 ```
 
-The first looks for typing mistakes, the second checks the plan's data, and the third rebuilds `dist`. If any reports an error, read the file name and line number in the message and fix that line.
+If any reports an error, read the file name and line number in the message and fix that line. To redraw the sample ad pictures, see [Contributing](../CONTRIBUTING.md#sample-ads-and-maps).
 
 ## Keyboard use and accessibility
 
 - **Tab** moves forward and **Shift+Tab** moves back. A ring shows where you are.
 - The first Tab on the page reaches **Skip to content**. Press Enter to use it.
-- In **When to expand**, Tab to the chosen stage, then use the arrow keys.
-- In the checklist, **Space** marks or clears an item.
-- In the calendar, **Enter** or **Space** selects an entry and clears it again.
-- When the carousel is wider than the window, Tab to it and use the left and right arrow keys.
-- In the narrow-window menu, **Enter** opens it and **Escape** closes it.
-- The page starts in your system's light or dark setting.
-- If your system asks for reduced motion, the page turns its animations off.
-- The map has a text description, and the checklist count, report count and selected calendar entry are marked up to be announced by screen readers.
-- At 360 pixels wide, the page does not scroll sideways.
+- **Space** selects or clears a checkbox. **Enter** or **Space** presses a button.
+- In a row of joined buttons, such as **Show on map**, use the arrow keys.
+- In the **Plan** menu, use the arrow keys, Home and End. **Escape** closes it.
+- **Escape** closes a dialog or the phone menu. If a week has unsaved entries, you are asked before they are discarded.
+- In a chart, Tab to it once, then use the arrow keys, Home and End to read each week. **Show as table** gives the same figures.
+- The theme starts from your system's light or dark setting. Reduced motion is respected.
 
-These were checked in the code and in Microsoft Edge. AdScope has not been tested here with a screen reader, and this is not a formal accessibility audit.
+Catchment has not been formally audited for accessibility.
 
 ## Troubleshooting
 
@@ -378,34 +378,42 @@ These were checked in the code and in Microsoft Edge. AdScope has not been teste
 
 **`'vite' is not recognized`.** (Or a similar "not found" message.) Run `npm ci` first.
 
-**`Port 5173 is in use, trying another one...`** This is not an error. Another copy is probably running. Open the new address shown, such as `http://localhost:5174/`, or stop the other copy with Ctrl+C.
+**`Port 5173 is in use, trying another one...`** This is not an error. Another copy is probably running. Note that a plan saved at one address does not appear at another, so stop the other copy with Ctrl+C and start again to get your usual address.
 
-**The ad pictures are missing.** You see only their descriptions. `index.html` has been moved without the `creative-assets` folder. Put them back side by side.
+**My plan has gone.** Check the **Country** list first. Then check you are using the same browser and the same address as before. Otherwise, import your last export.
 
-**Download PNG opens the picture.** You opened the page as a file. See [Make a copy that opens as a file](#make-a-copy-that-opens-as-a-file).
+**It says Not saved.** The browser is blocking or has run out of storage. Export the plan before closing the page.
 
-**Ticks and selections have gone.** Reloading or closing the page clears checklist marks, the selected calendar entry, the chosen map stage and your theme choice. Nothing is saved.
+**A message says the saved plan could not be read.** Use **Download old data** to keep the old text before you carry on.
 
-**`Playwright is needed to export the ads and is not installed.`** Run `npm install --no-save playwright`, then `npm run creatives`. Running `npm ci` again removes it, so you would install it again.
+**Open at full size shows nothing.** `index.html` has been moved without the `creative-assets` folder. Put them back side by side.
+
+**A number is refused.** See [numbers in each country](#numbers-in-each-country). The stored value has not changed.
+
+**Widening is not offered.** Read the list under **Not ready to widen** on the Areas screen.
+
+**`Playwright is needed to export the ads and is not installed.`** Only needed to redraw the sample ads. Run `npm install --no-save playwright`, then `npm run creatives`.
 
 ## Glossary
 
 | Term | Meaning |
 | --- | --- |
-| Qualified lead | An enquiry that meets the conditions you agreed for a realistic potential customer |
+| Qualified lead | A lead that meets the conditions you agreed for a realistic potential customer |
+| Cost per qualified lead | Spend divided by qualified leads |
+| Acquisition cost | Spend divided by new customers credited to the ads |
 | ROAS | Return on ad spend: revenue credited to ads divided by what the ads cost. It is not profit |
-| CTR | Click-through rate: clicks divided by the number of times an ad was shown. A "link CTR" counts only clicks on the link |
-| CPA, customer acquisition cost | The cost of gaining one of something. CPA can mean cost per action, so say which. Customer acquisition cost is spend divided by new customers |
-| Attribution | The rules used to decide which ad, if any, gets credit for a sale or enquiry, and within what time |
-| Pixel | A piece of code on a website that tells Meta what visitors do there, subject to their consent |
-| Conversions API | A way to send the same kind of events to Meta from your server or systems instead of the visitor's browser |
-| Deduplication | Making sure an event sent by both the pixel and the Conversions API is counted once |
-| UTM | Short labels added to a link so your website analytics can tell where a visitor came from |
+| Link CTR | Link clicks divided by the number of times ads were shown |
+| Landing page conversion | Leads divided by landing page views |
+| Reach, impressions, frequency | The number of people who saw an ad, the number of times it was shown, and impressions divided by reach |
+| Attribution | The rules used to decide which ad, if any, gets credit for a sale or lead |
+| Spend ceiling | The most you will spend over the 28 days |
+| Gate, or widening condition | What must be true before the plan reaches a wider area |
+| Organic | Posts you publish without paying to promote them |
+| Pixel | Code on a website that tells Meta what visitors do there, subject to their consent |
+| Conversions API | A way to send the same kind of events to Meta from your server |
+| Deduplication | Counting an event once when both the pixel and the Conversions API send it |
+| UTM | Short labels added to a link so your analytics can tell where a visitor came from |
 | Retargeting | Showing ads to people who have already visited or interacted with your business |
 | Advantage+ | Meta's name for a range of its automated advertising features |
-| Incrementality | The results that happened because of the ads and would not have happened without them |
-| Reach, impressions, frequency | The number of people who saw an ad, the number of times it was shown, and the average times per person |
-| Organic | Posts you publish without paying to promote them |
-| CTA | Call to action, such as the button on an ad |
-| CRM | Customer relationship management system: where you record leads and customers |
-| 2FA | Two-factor authentication: a second check, such as a code, when signing in |
+| CRM | Customer relationship management system, where you record leads and customers |
+| CSV | A plain spreadsheet file |
