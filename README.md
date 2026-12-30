@@ -36,6 +36,13 @@ AdScope is a one-page dashboard for planning the first month of Facebook and Ins
 
 ![Three phone views: the overview, the launch checklist and the map in dark mode](docs/media/mobile.png)
 
+## Documentation
+
+- [User guide](docs/GUIDE.md): set up AdScope and use each part of the plan, or adapt it
+- [Design system](docs/DESIGN.md): colour, type, layout and wording rules
+- [Changelog](CHANGELOG.md): what changed in each version
+- [Contributing](CONTRIBUTING.md): checks and conventions for pull requests
+
 ## Run it locally
 
 You need Node.js 22.18 or newer.
@@ -76,7 +83,7 @@ creatives/      HTML and CSS sources for the two ad concepts
 public/         Exported ad PNGs
 scripts/        Map and ad generators
 tests/          Data and CSV tests
-docs/           Design notes and README media
+docs/           User guide, design notes and media
 ```
 
 Built with React 19, TypeScript, Vite and Tailwind CSS 4.
