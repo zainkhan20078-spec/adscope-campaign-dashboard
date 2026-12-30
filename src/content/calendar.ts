@@ -1,96 +1,62 @@
-type SlotId = 'mon' | 'wed' | 'fri' | 'paid'
+import type { PostFilter } from '../domain/schedule.ts'
+import type { PostStatus, SlotId, WeekNumber } from '../domain/plan.ts'
 
-export interface Slot {
-  id: SlotId
-  day: string
-  /** Post format; the paid column has none. */
-  format?: string
-}
-
-export interface CalendarWeek {
-  number: 1 | 2 | 3 | 4
-  theme: string
-  entries: Record<SlotId, string>
-}
-
-export const calendarIntro =
-  'Suggested organic cadence: three posts weekly, with paid variants from the same themes.'
-
-export const calendarDates = 'Dates assigned after kickoff'
-export const weekColumn = 'Week'
-
-export const slots: readonly Slot[] = [
-  { id: 'mon', day: 'Mon', format: 'Image' },
-  { id: 'wed', day: 'Wed', format: 'Video/Reel' },
-  { id: 'fri', day: 'Fri', format: 'Carousel' },
-  { id: 'paid', day: 'Paid action' },
-]
-
-export const weeks: readonly CalendarWeek[] = [
-  {
-    number: 1,
-    theme: 'Introduce',
-    entries: {
-      mon: '“London first. Your next customers next.”',
-      wed: '15–25s: AI-assisted ad management with human review',
-      fri: '“From brief to booked call”: offer, creative, targeting, measurement, optimisation',
-      paid: 'Launch two concepts against one agreed conversion goal',
-    },
-  },
-  {
-    number: 2,
-    theme: 'Educate',
-    entries: {
-      mon: '“More clicks aren’t the same as better leads.”',
-      wed: 'Sample creative revision; label illustrative',
-      fri: 'Five things to check before spending on local ads',
-      paid: 'Review funnel and lead quality; test one opening hook',
-    },
-  },
-  {
-    number: 3,
-    theme: 'Build trust',
-    entries: {
-      mon: 'Explain the weekly reporting promise',
-      wed: 'Authorised workflow walkthrough; expose no account data',
-      fri: 'What a useful weekly report includes',
-      paid: 'Replace weak creative with adequate evidence; test form/landing-page improvement',
-    },
-  },
-  {
-    number: 4,
-    theme: 'Invite action',
-    entries: {
-      mon: 'Discovery-call invitation with verified offer',
-      wed: 'Answer one real customer objection',
-      fri: 'London-to-UK approach without promises',
-      paid: 'Assess expansion readiness; keep London-only if economics are not established',
-    },
-  },
-]
-
-export const cellText = { idle: 'Select to review', selected: 'Selected for review' } as const
-
-export const planningNote = {
-  title: 'Planning note',
-  body: 'Confirm the claim, destination, owner, approval, and publishing date before this idea goes live. Dates are assigned after kickoff.',
-} as const
-
-export const workflow = {
-  title: 'Workflow',
-  steps: [
-    'AI draft',
+export const calendarText = {
+  inEnglish: 'In English',
+  languageLabel: 'Sample language',
+  languageHint: 'Changes the suggestions and sample ads you have not edited. Your own wording stays as it is.',
+  description:
+    'Three posts a week for four weeks, with a paid action from the same theme. The suggestions are written for a local ads service: adapt them for another kind of business.',
+  checkBeforeLive: 'Confirm the claim, destination, owner, approval and publishing date before this goes live.',
+  notAnApproval: 'The status is your own note. Choosing one does not obtain or record anyone’s approval.',
+  publishing:
+    'Schedule organic posts and Reels in Meta Business Suite. Build paid campaigns, targeting, budgets, experiments and schedules in Meta Ads Manager.',
+  rights: 'Label illustrative examples, use licensed or original assets, imply no evidence you do not have and never impersonate customers.',
+  workflow: [
+    'Draft, with AI help if useful',
     'Check facts and claims',
-    'Create/edit visuals',
-    'Human brand/accessibility review',
+    'Make or edit visuals',
+    'Review for brand and accessibility',
     'Check asset rights',
     'Approve',
-    'Publish/schedule',
+    'Publish or schedule',
     'Measure',
   ],
-  rules: 'Label illustrative examples; use licensed/original assets, do not imply fabricated evidence, and never impersonate customers.',
-  formats: ['4:5 feed', '9:16 Stories/Reels', 'Safe areas', 'Captions', 'Key message without sound'],
+  formats: ['4:5 feed', '9:16 Stories and Reels', 'Safe areas', 'Captions', 'Key message without sound'],
+  noLaunchDate: 'Set a launch date to put real dates on the plan and see what is overdue. Until then it runs as weeks 1 to 4.',
+  checkWentOut: 'Check it went out and mark it published',
+  noOwner: 'No owner',
+  noText: 'No text yet',
 } as const
 
-export const publishingNote =
-  'Schedule supported organic posts/Reels in Meta Business Suite. Build paid campaigns, targeting, budgets, experiments, and delivery schedules in Meta Ads Manager; Business Suite is not a substitute for paid-ad setup.'
+export const slotDetails: Record<SlotId, { day: string; format: string }> = {
+  mon: { day: 'Monday', format: 'Image' },
+  wed: { day: 'Wednesday', format: 'Video or Reel' },
+  fri: { day: 'Friday', format: 'Carousel' },
+  paid: { day: 'Paid', format: 'Paid action' },
+}
+
+export const weekThemes: Record<WeekNumber, string> = {
+  1: 'Introduce',
+  2: 'Educate',
+  3: 'Build trust',
+  4: 'Invite action',
+}
+
+export const statusNames: Record<PostStatus, string> = {
+  idea: 'Idea',
+  drafted: 'Drafted',
+  approved: 'Approved',
+  scheduled: 'Scheduled',
+  published: 'Published',
+}
+
+export const filterNames: Record<PostFilter, string> = { all: 'All', ...statusNames, overdue: 'Date passed' }
+
+export const liveChecks = {
+  claim: { label: 'Claim', ask: 'Every claim is true and can be shown if asked.' },
+  destination: { label: 'Destination', ask: 'The link, form or message opens the right place on a phone.' },
+  owner: { label: 'Owner', ask: 'One named person is responsible for this post.' },
+  approval: { label: 'Approval', ask: 'The person who approves has seen this final version.' },
+  date: { label: 'Date', ask: 'The publishing date still suits the offer and availability.' },
+} as const

@@ -1,7 +1,7 @@
 {
-  "name": "adscope-campaign-dashboard",
+  "name": "catchment",
   "private": true,
-  "version": "0.2.0",
+  "version": "1.0.0",
   "type": "module",
   "engines": {
     "node": ">=22.18"
@@ -16,7 +16,7 @@
     "map": "node scripts/generate-map.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/cabin": "5.3.1",
+    "@fontsource-variable/source-sans-3": "6.0.2",
     "react": "19.2.6",
     "react-dom": "19.2.6"
   },
@@ -30,10 +30,11 @@
     "tailwindcss": "4.1.17",
     "topojson-client": "3.1.0",
     "typescript": "5.9.3",
+    "us-atlas": "3.0.1",
     "vite": "7.3.8",
     "vite-plugin-singlefile": "2.3.0",
     "world-atlas": "2.0.2"
   },
-  "description": "React dashboard for planning a local paid-social launch",
+  "description": "Planner for the first month of local paid social ads",
   "license": "SEE LICENSE IN LICENSE"
 }

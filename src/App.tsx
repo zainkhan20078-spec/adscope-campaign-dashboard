@@ -1,43 +1,40 @@
-import { NavRail } from './components/NavRail'
-import { navText } from './content/navigation'
-import { useTheme } from './hooks/useTheme'
-import { Budget } from './sections/Budget'
-import { Calendar } from './sections/Calendar'
-import { Creative } from './sections/Creative'
-import { Footer } from './sections/Footer'
-import { Handover } from './sections/Handover'
-import { Hero } from './sections/Hero'
-import { Report } from './sections/Report'
-import { Setup } from './sections/Setup'
-import { Strategy } from './sections/Strategy'
+import type { ComponentType } from 'react'
+import { AppShell } from './app/AppShell'
+import { useRoute } from './app/router'
+import type { RouteId } from './app/routes'
+import { PlanProvider, usePlan } from './state/PlanProvider'
+import { Areas } from './views/Areas'
+import { Budget } from './views/Budget'
+import { Calendar } from './views/Calendar'
+import { Creative } from './views/Creative'
+import { Overview } from './views/Overview'
+import { Reports } from './views/Reports'
+import { Setup } from './views/Setup'
+
+const views: Record<RouteId, ComponentType> = {
+  overview: Overview,
+  setup: Setup,
+  areas: Areas,
+  budget: Budget,
+  calendar: Calendar,
+  creative: Creative,
+  reports: Reports,
+}
+
+/** Redrawn for each country, so nothing half chosen on one plan's page carries over to another's. */
+function CurrentView({ route }: { route: RouteId }) {
+  const { plan } = usePlan()
+  const Current = views[route]
+  return <Current key={plan.market} />
+}
 
 export default function App() {
-  const { theme, toggleTheme } = useTheme()
-
+  const route = useRoute()
   return (
-    <>
-      <a
-        href="#main"
-        className="sr-only rounded-control bg-ink font-semibold text-page focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-30 focus:px-4 focus:py-3"
-      >
-        {navText.skip}
-      </a>
-      <NavRail theme={theme} onToggleTheme={toggleTheme} />
-      <div className="rail:pl-60">
-        <div className="mx-auto max-w-[1240px] px-4 pt-4 sm:px-6 rail:px-10 rail:pt-8">
-          <main id="main" tabIndex={-1} className="outline-none">
-            <Hero />
-            <Setup />
-            <Strategy />
-            <Calendar />
-            <Creative />
-            <Budget />
-            <Report />
-            <Handover />
-          </main>
-          <Footer />
-        </div>
-      </div>
-    </>
+    <PlanProvider>
+      <AppShell route={route}>
+        <CurrentView route={route} />
+      </AppShell>
+    </PlanProvider>
   )
 }

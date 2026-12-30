@@ -3,10 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AdScope: first-month launch plan</title>
-    <meta name="description" content="A draft first-month launch plan for local Facebook and Instagram ads: start in London, then expand to the South East and the rest of the UK only when the evidence supports it." />
-    <meta name="theme-color" content="#EDF0F6" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23C6FF2D'/%3E%3Ccircle cx='18' cy='18' r='9' fill='none' stroke='%230B1134' stroke-width='3'/%3E%3Ccircle cx='18' cy='18' r='3.5' fill='%230B1134'/%3E%3C/svg%3E">
+    <title>Catchment</title>
+    <meta name="description" content="Plan the first month of local Facebook and Instagram ads: set limits, prepare, publish, record each week and widen the area only when the numbers meet the condition agreed beforehand." />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23B0125B'/%3E%3Cpath d='M12.5 4.2c4 .1 7.2 2.9 7.1 6.5-.1 2-1.5 2.7-1.9 4.5-.6 2.7-2.8 4.6-6 4.5-4.2-.2-7.3-3.2-7.3-7.4 0-4.6 3.6-8.2 8.1-8.1Z' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Ccircle cx='11.8' cy='12' r='3' fill='%23fff'/%3E%3C/svg%3E" />
+    <script>
+      // Set the theme before the first paint; see src/app/theme.ts.
+      let theme = null
+      try {
+        theme = localStorage.getItem('catchment.theme')
+      } catch {}
+      document.documentElement.dataset.theme =
+        theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    </script>
   </head>
   <body>
     <div id="root"></div>
