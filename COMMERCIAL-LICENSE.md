@@ -1,18 +1,18 @@
-# Business use of AdScope
+# Business use of Catchment
 
-AdScope is free for individuals to use for personal, non-commercial purposes under the [LICENSE](LICENSE).
+Catchment is free for individuals to use for personal, non-commercial purposes under the [LICENSE](LICENSE).
 
 **Business use is not covered by that license.** You need written permission or a paid commercial license first.
 
 ## When you need permission
 
-- Using AdScope at work or inside a company, including internally
+- Using Catchment at work or inside a company, including internally
 - Using it in client work or in a paid product or service
 - Selling it, hosting it for customers, or otherwise earning money from it
 
 ## How to ask
 
-[Open an issue](https://github.com/zainkhan20078-spec/adscope-campaign-dashboard/issues/new?title=Commercial%20license%20request) titled "Commercial license request" with:
+[Open an issue](https://github.com/zainkhan20078-spec/catchment/issues/new?title=Commercial%20license%20request) titled "Commercial license request" with:
 
 1. Your company name
 2. What you want to use and how

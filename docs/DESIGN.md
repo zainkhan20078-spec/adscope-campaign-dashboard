@@ -1,85 +1,77 @@
-# AdScope design system
+# Catchment design system
 
-AdScope is a launch plan for someone about to spend money on local ads. The page has one job:
-show what must be true before each step outward, from London to the South East to the rest of the UK.
+A catchment is the area a business draws its customers from. Catchment is a working planner for the first
+month of local paid social: set limits, prepare, publish, record each week, and widen the area only when the
+numbers meet the condition agreed beforehand.
 
-## Idea
+## Principles
 
-The logo is a scope. The plan is a scope widening. So the one bold element is a dot map of the UK
-that lights up stage by stage. Everything else stays quiet: flat surfaces, hairlines, good type, space.
-The navigation borrows from a London line diagram: one line, eight stops.
+1. **The tool is the page.** No slogans, hero panels or marketing copy. Every view opens on something to read or do.
+2. **Every number is entered or calculated.** Never invented. Missing inputs show what is needed and link to it.
+3. **Guidance sits beside the decision it affects**, in one or two sentences, not in walls of text.
+4. **Quiet by default.** Colour marks state and data. If everything is grey except one thing, that thing matters.
 
 ## Colour
 
-All colour comes from CSS variables in `src/index.css`, exposed to Tailwind through `@theme inline`.
-Components never contain hex values, `dark ?` ternaries or `dark:` variants. The theme is set by
-`data-theme="dark"` on `<html>`.
+The palette comes from printed survey maps: white paper, dark ink, magenta boundaries, water blue.
+Components use tokens only: no hex values, no `dark:` variants. Theme is `data-theme` on `<html>`.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `page` | `#EDF0F6` | `#0B1134` | Page background |
-| `surface` | `#FFFFFF` | `#131A45` | Raised working areas: table, checklist, calendar |
-| `sunken` | `#F5F7FB` | `#0F1640` | Wells inside a surface |
-| `ink` | `#0B1134` | `#F2F4FC` | Main text |
-| `muted` | `#4C5475` | `#AEB6D8` | Secondary text, at least 4.5:1 everywhere |
-| `line` | `#D3D9E6` | `#2A3368` | Hairlines |
-| `control` | `#7A83A3` | `#7A84B8` | Checkbox and input borders, at least 3:1 |
-| `panel` | `#0B1134` | `#131A45` | Hero panel and ad preview |
-| `on-panel` | `#FFFFFF` | `#FFFFFF` | Text on panel |
-| `on-panel-muted` | `#B4BCDD` | `#B4BCDD` | Secondary text on panel |
-| `lime` | `#C6FF2D` | `#C6FF2D` | Means "active, chosen or done", plus the one primary button |
-| `on-lime` | `#0B1134` | `#0B1134` | Text on lime |
-| `caution` | `#8A4B00` | `#FFC66B` | Caution icon and heading text only, never a filled box |
-
-Lime is never text on a light surface and never decoration.
+| `page` | `#FFFFFF` | `#14181C` | Main background |
+| `chrome` | `#F4F6F7` | `#1A1F24` | Sidebar, table heads, wells |
+| `raised` | `#FFFFFF` | `#1F252B` | Popovers, dialogs, inputs |
+| `ink` | `#17202A` | `#EEF1F3` | Text and primary buttons |
+| `muted` | `#55616D` | `#A7B1BA` | Secondary text |
+| `line` | `#DCE1E5` | `#2F373F` | Hairlines |
+| `control` | `#7B8794` | `#76828D` | Input borders (3:1) |
+| `dot` | `#BDC3CA` | `#525B63` | Unlit map dots |
+| `accent` | `#B0125B` | `#FF7DB4` | Current area, selection, active navigation |
+| `accent-soft` | `#FBEAF2` | `#3A1C2B` | Selected row or cell background |
+| `data` | `#1F6F9F` | `#5FB0DE` | Chart series |
+| `data-soft` | `#CFE3EF` | `#24465A` | Remaining or comparison portion |
+| `good` / `warn` / `bad` | `#1F7A45` / `#8F5600` / `#B3261E` | `#6CCB92` / `#F0B45B` / `#FF8A80` | Status, always with an icon and words |
 
 ## Type
 
-One family: **Cabin** (variable, weight and width), self-hosted. It descends from Edward Johnston's
-lettering for the London Underground, which is why it is here. No monospace. Tabular figures in tables.
+**Source Sans 3** (variable), self-hosted. Built for interfaces, with true tabular figures. No second family, no monospace.
 
 | Role | Size / line | Weight |
 | --- | --- | --- |
-| Display (h1 only) | clamp(2.75rem, 5.6vw, 5rem) / 0.98, tracking -0.03em | 700 |
-| Section title (h2) | clamp(1.75rem, 2.6vw, 2.375rem) / 1.1, tracking -0.02em | 650 |
-| Subheading (h3) | 1.125rem / 1.35 | 650 |
-| Body | 1rem / 1.6 | 400 |
-| Small | 0.875rem / 1.5 | 400 to 600 |
-
-14px is the minimum size. Text measure stays under 70 characters. Everything is left aligned.
+| View title (h1) | 1.625rem / 1.25 | 600 |
+| Section (h2) | 1.125rem / 1.4 | 600 |
+| Figure | 1.75rem / 1.15, tabular | 600 |
+| Body and controls | 0.9375rem / 1.5 | 400, 600 for emphasis |
+| Small | 0.8125rem / 1.45 | 400 |
 
 ## Layout
 
-```
->= 1200px
-+--------------+--------------------------------------------------+
-| logo         |  HERO PANEL  h1, lead, actions   |  dot map       |
-| | Overview   |  [London][South East][UK]  gate  |  bleeds off    |
-| o Setup      |--------------------------------------------------|
-| | Strategy   |  four pending measures, one strip, hairlines     |
-| | ...        |                                                  |
-| status,theme |  section, 112px apart                            |
-+--------------+--------------------------------------------------+
-   240px fixed     fluid, max 1160px
-Below 1200px the rail becomes a top bar with a menu button.
-```
+- Sidebar 224px, content up to 1200px, left aligned, 32px gutters. Below 900px the sidebar becomes a top bar and menu.
+- 4px spacing grid. 40px between sections, 12 to 16px inside groups. Controls are 36px high, 44px on touch.
+- Radius: 6px for controls, 8px for panels, 2px for marks. Shadows only on popovers and dialogs.
+- Structure comes from alignment, hairlines and space. A panel border is allowed for a table, chart or form,
+  never around plain text, and never inside another panel. No card grids.
+- Tables are the main form. Numbers align right with tabular figures; units go in the header.
 
-- Radius follows hierarchy: hero 28px, surface 16px, control 10px, small mark 4px. No pills except the status mark.
-- No shadows. Depth comes from surface colour and hairlines.
-- Never nest a bordered box in a bordered box. Group with space and rules first.
-- Section headers are an h2 and at most one sentence. No eyebrows, no numbering, no badges.
-- Numbers mark real sequences only (carousel frames, process steps, weeks).
+## Data display
+
+- One axis per chart. Thin marks, direct labels, recessive grid. Hover or focus reveals exact values. A table carries the same data.
+- Targets are a dashed `ink` line labelled in words. Status colours are never used for a series.
+
+## Maps and markets
+
+- Each market (United Kingdom, Spain, United States, Canada) has its own dot map, currency, number format and sample material. The interface stays in English.
+- Areas light in three stages: the start city or cities, the surrounding region or home states or provinces, then the whole country. An area being previewed is drawn fainter.
+- Rings mark the start cities at the first stage only. On a preview of another stage they are not drawn.
+- Framed insets hold the Canary Islands (same scale, moved), and Alaska and Hawaii (not to scale). Each map says what is approximate.
 
 ## Behaviour
 
-- Motion answers an action: the map lights the chosen stage from London outward (about 500ms), a tick draws,
-  the active stop moves along the line. No entrance or scroll animation. `prefers-reduced-motion` removes it all.
-- Focus is a 3px ring in `ink` (in `lime` on the panel), offset 3px.
-- Touch targets are at least 44px. The page works at 360px wide with no horizontal page scroll.
-- Icons are inline SVG, 1.75 stroke, from `src/components/icons.tsx`. No emoji.
+- Edits save to this browser at once, with a quiet "Saved" state. Destructive actions are confirmed and can be undone where possible.
+- Motion only answers an action, under 200ms, and stops with `prefers-reduced-motion`.
+- Everything works by keyboard. Focus is a 2px `accent` ring with a 2px offset. Works at 360px wide and 200% zoom.
 
 ## Words
 
-Sentence case. Plain verbs. Every fact, condition and caveat in the plan stays: the product's honesty is its
-character. Punctuation and joins may be tidied (no middle-dot chains, no "Label — fragment"), meaning may not.
-Unknown values say "Pending". Never invent a number, result, client or testimonial.
+British spelling, sentence case, plain verbs. Buttons say what happens. Errors say how to fix it.
+Example data is always labelled "Example data". Never imply a connection to Meta, an approval or a result that does not exist.
