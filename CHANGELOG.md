@@ -2,6 +2,12 @@
 
 All notable changes to Catchment (called AdScope before 1.0.0) are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- A public website at https://zainkhan20078-spec.github.io/catchment/, published from `main` after the checks pass.
+
 ## [1.0.0] - 2026-12-30
 
 ### Added
