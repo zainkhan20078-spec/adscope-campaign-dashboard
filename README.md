@@ -2,6 +2,8 @@
 
 Catchment is a planner for the first month of local Facebook and Instagram ads: you set limits, record each week, and widen the area only when the numbers meet the condition you agreed beforehand.
 
+**[Open Catchment](https://zainkhan20078-spec.github.io/catchment/)** in your browser. Nothing to install and no account.
+
 [![CI](https://github.com/zainkhan20078-spec/catchment/actions/workflows/ci.yml/badge.svg)](https://github.com/zainkhan20078-spec/catchment/actions/workflows/ci.yml)
 
 <p align="center">
@@ -15,7 +17,7 @@ Catchment is a planner for the first month of local Facebook and Instagram ads: 
 
 **It does not** connect to Meta or any other service, publish, schedule or pay for an ad, control your spend, or collect results for you. You run the ads in Meta's own tools and type the figures in.
 
-**Your data stays in your browser.** There is no account and no server. Export a plan to keep a copy or to move it to another computer.
+**Your data stays in your browser.** There is no account, and nothing you type is sent to a server, including on the website. Export a plan to keep a copy or to move it to another computer.
 
 ## Features
 
@@ -77,7 +79,7 @@ Vite prints the local address, normally `http://localhost:5173`. The [user guide
 | `npm run map` | Regenerate the map dots in `src/content/` |
 | `npm run creatives` | Redraw the sample ad PNGs (needs Playwright, see [Contributing](CONTRIBUTING.md#sample-ads-and-maps)) |
 
-CI runs `typecheck`, `test` and `build` on every push and pull request.
+CI runs `typecheck`, `test` and `build` on every push and pull request. Each change to `main` that passes is then published to the website.
 
 ## Project structure
 

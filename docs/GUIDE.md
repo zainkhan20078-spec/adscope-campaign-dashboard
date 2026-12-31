@@ -33,7 +33,9 @@ It does **not** connect to Meta or anything else. It does not publish, schedule 
 
 ## Get it running
 
-You do this once on each computer. After that you only need step 4.
+**The quick way:** open [Catchment](https://zainkhan20078-spec.github.io/catchment/) in your browser. There is nothing to install, and what you enter stays in that browser. Go straight to [Choose a country](#choose-a-country).
+
+The steps below are for running your own copy, for example to change the wording. You do them once on each computer. After that you only need step 4. Your own copy and the website keep separate saved plans, so use [export and import](#keep-a-backup) to move one across.
 
 ### 1. Install Node.js
 
